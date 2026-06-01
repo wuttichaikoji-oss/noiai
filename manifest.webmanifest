@@ -1,0 +1,11 @@
+{
+  "name": "NOI AI Work Hub",
+  "short_name": "NOI AI",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#09090b",
+  "theme_color": "#d4af37",
+  "icons": [
+    { "src": "assets/img/noi-ai-icon.svg", "sizes": "128x128", "type": "image/svg+xml" }
+  ]
+}

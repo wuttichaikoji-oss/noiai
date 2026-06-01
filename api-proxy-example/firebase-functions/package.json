@@ -1,0 +1,21 @@
+{
+  "name": "noi-ai-work-hub-functions",
+  "version": "1.0.0",
+  "description": "Firebase Functions example proxy for NOI AI Work Hub and OpenAI API",
+  "main": "index.js",
+  "type": "commonjs",
+  "scripts": {
+    "serve": "firebase emulators:start --only functions",
+    "deploy": "firebase deploy --only functions"
+  },
+  "engines": {
+    "node": "20"
+  },
+  "dependencies": {
+    "@google-cloud/functions-framework": "^3.4.6",
+    "firebase-admin": "^12.7.0",
+    "firebase-functions": "^6.1.2",
+    "openai": "^4.78.1"
+  },
+  "devDependencies": {}
+}

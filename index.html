@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NOI AI Work Hub</title>
+  <meta name="description" content="NOI AI Work Hub - AI-powered work command center for tasks, meetings, projects and daily briefs." />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="assets/img/noi-ai-icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">N</div>
+        <div>
+          <div class="brand-kicker">NOI AI</div>
+          <div class="brand-title">Work Hub</div>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Main navigation">
+        <button class="nav-item active" data-page="dashboard">⌂ <span>Dashboard</span></button>
+        <button class="nav-item" data-page="tasks">✓ <span>Tasks</span></button>
+        <button class="nav-item" data-page="meetings">✦ <span>Meetings</span></button>
+        <button class="nav-item" data-page="projects">▣ <span>Projects</span></button>
+        <button class="nav-item" data-page="decisions">◈ <span>Decision Log</span></button>
+        <button class="nav-item" data-page="ai">✧ <span>AI Brain</span></button>
+        <button class="nav-item" data-page="settings">⚙ <span>Settings</span></button>
+      </nav>
+
+      <div class="side-card">
+        <div class="label">AI Mode</div>
+        <b>Local Demo + API Ready</b>
+        <p>ไฟล์นี้ใช้ mock AI ในหน้าเว็บก่อน และเตรียมตัวอย่าง Firebase Functions สำหรับต่อ OpenAI API ภายหลัง</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+        <div>
+          <div class="eyebrow" id="todayText">Today</div>
+          <h1 id="pageTitle">Good morning, Noi</h1>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn ghost" id="exportBtn">Export JSON</button>
+          <button class="btn primary" id="quickAddBtn">+ New Task</button>
+        </div>
+      </header>
+
+      <section class="page active" id="page-dashboard">
+        <div class="grid metrics">
+          <article class="card metric"><span>Urgent Tasks</span><strong id="metricUrgent">0</strong></article>
+          <article class="card metric"><span>Open Tasks</span><strong id="metricOpen">0</strong></article>
+          <article class="card metric"><span>Active Projects</span><strong id="metricProjects">0</strong></article>
+          <article class="card metric"><span>Decisions</span><strong id="metricDecisions">0</strong></article>
+        </div>
+
+        <div class="grid two-one">
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h2>Today Focus</h2>
+                <p>NOI AI จัดลำดับจาก Priority, Deadline และงานที่กระทบ operation</p>
+              </div>
+              <button class="btn small" id="regenBriefBtn">Generate Brief</button>
+            </div>
+            <div id="todayFocusList" class="stack"></div>
+          </article>
+
+          <article class="card">
+            <h2>Meeting Today</h2>
+            <div class="meeting-mini">
+              <div><b>10:00</b><span>F&B Morning Brief</span></div>
+              <div><b>14:00</b><span>GM / P&L Update</span></div>
+              <div><b>16:30</b><span>System Follow-up</span></div>
+            </div>
+          </article>
+        </div>
+
+        <article class="card highlight">
+          <div class="spark">✧</div>
+          <div>
+            <h2>NOI AI Suggestion</h2>
+            <p id="dashboardSuggestion">กำลังวิเคราะห์งานวันนี้...</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="page" id="page-tasks">
+        <div class="toolbar">
+          <input id="taskSearch" class="input" placeholder="ค้นหางาน / โปรเจกต์ / แผนก" />
+          <select id="taskFilter" class="input select">
+            <option value="all">ทุกสถานะ</option>
+            <option value="New">New</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Waiting">Waiting</option>
+            <option value="Need Approval">Need Approval</option>
+            <option value="Done">Done</option>
+          </select>
+        </div>
+        <div id="taskList" class="task-grid"></div>
+      </section>
+
+      <section class="page" id="page-meetings">
+        <div class="grid half">
+          <article class="card">
+            <h2>New Meeting Note</h2>
+            <p class="muted">วาง transcript จาก Otter / Google Meet / Zoom แล้วกด Summarize</p>
+            <label>หัวข้อประชุม</label>
+            <input id="meetingTitle" class="input" value="Breakfast Card Issue Review" />
+            <label>Project</label>
+            <input id="meetingProject" class="input" value="Breakfast Card" />
+            <label>Transcript / Note</label>
+            <textarea id="meetingTranscript" class="input textarea">FO แจ้งว่าห้อง B217 อยู่ใน Daily แต่ Scan/Check-in หาไม่เจอ ส่วน Manual เจอข้อมูล ระบบเริ่มหน่วง และห้อง RO ไม่เด้งให้ใส่จำนวนเงิน ต้องมีข้อความแจ้งว่าไม่เจอห้องในระบบ และอยากทำระบบล้าง Daily เก่าเกิน 14 วัน</textarea>
+            <div class="button-row">
+              <button class="btn primary" id="summarizeMeetingBtn">✧ Summarize with NOI AI</button>
+              <button class="btn ghost" id="saveMeetingBtn">Save Meeting</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h2>AI Meeting Summary</h2>
+                <p>สรุปตัวอย่างจาก Local Demo AI</p>
+              </div>
+              <button class="btn small" id="createTasksFromMeetingBtn">Create Tasks</button>
+            </div>
+            <div id="meetingSummary" class="summary-box muted">ยังไม่มี Summary</div>
+          </article>
+        </div>
+
+        <article class="card">
+          <h2>Saved Meetings</h2>
+          <div id="savedMeetings" class="stack"></div>
+        </article>
+      </section>
+
+      <section class="page" id="page-projects">
+        <div class="toolbar">
+          <button class="btn primary" id="addProjectBtn">+ Add Project</button>
+          <button class="btn ghost" id="seedProjectsBtn">Restore Sample Projects</button>
+        </div>
+        <div id="projectList" class="project-grid"></div>
+      </section>
+
+      <section class="page" id="page-decisions">
+        <div class="grid half">
+          <article class="card">
+            <h2>Add Decision</h2>
+            <label>Project</label>
+            <input id="decisionProject" class="input" value="Breakfast Card" />
+            <label>Decision</label>
+            <textarea id="decisionText" class="input textarea small-area">FO ต้อง assign card ได้แม้ Daily ยังไม่มีห้อง เพราะใช้ตอน check-in ก่อนข้อมูล INH ลงระบบ</textarea>
+            <button class="btn primary" id="addDecisionBtn">Save Decision</button>
+          </article>
+          <article class="card">
+            <h2>Why Decision Log matters</h2>
+            <p class="muted">Decision Log ทำให้ NOI AI ไม่ถามซ้ำ และไม่แนะนำย้อนกับสิ่งที่เคยตกลงไว้แล้ว เช่น ห้อง D เป็นหลัก, RO ต้องเด้ง payment, งานสำคัญต้อง draft ก่อน approve</p>
+          </article>
+        </div>
+        <div id="decisionList" class="stack"></div>
+      </section>
+
+      <section class="page" id="page-ai">
+        <div class="grid two-one">
+          <article class="card">
+            <h2>Ask NOI AI</h2>
+            <p class="muted">Demo นี้ตอบจาก task/project/decision ที่อยู่ใน localStorage ก่อน</p>
+            <textarea id="aiQuestion" class="input textarea small-area">วันนี้ฉันควรทำอะไรก่อน?</textarea>
+            <div class="button-row">
+              <button class="btn primary" id="askAiBtn">Ask NOI AI</button>
+              <button class="btn ghost" id="sampleQuestionBtn">ตัวอย่างคำถาม</button>
+            </div>
+            <div id="aiAnswer" class="ai-answer">ยังไม่มีคำตอบ</div>
+          </article>
+          <article class="card">
+            <h2>Context ที่ AI อ่านได้</h2>
+            <div id="contextStats" class="context-list"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="page" id="page-settings">
+        <article class="card">
+          <h2>Settings</h2>
+          <p class="muted">GitHub Pages ห้ามใส่ OpenAI API Key ในหน้าเว็บโดยตรง ถ้าจะต่อ AI จริงให้ใช้ Firebase Functions หรือ backend proxy</p>
+          <div class="settings-grid">
+            <div>
+              <label>Assistant Name</label>
+              <input id="assistantName" class="input" value="NOI AI" />
+            </div>
+            <div>
+              <label>Default Language</label>
+              <select id="language" class="input select"><option>Thai</option><option>English</option></select>
+            </div>
+            <div>
+              <label>AI Provider</label>
+              <input class="input" value="OpenAI API via Firebase Functions" disabled />
+            </div>
+            <div>
+              <label>Safety Mode</label>
+              <input class="input" value="Draft first, human approve" disabled />
+            </div>
+          </div>
+          <div class="button-row">
+            <button class="btn primary" id="saveSettingsBtn">Save Settings</button>
+            <button class="btn danger" id="resetDataBtn">Reset Demo Data</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <h2>OpenAI API Integration Note</h2>
+          <pre class="code-block">Frontend (GitHub Pages)
+  ↓ calls HTTPS endpoint
+Firebase Functions / Backend Proxy
+  ↓ keeps OPENAI_API_KEY secret
+OpenAI Responses API
+  ↓ returns summary / task draft / daily brief
+NOI AI Work Hub displays result</pre>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="taskDialog" class="dialog">
+    <form method="dialog" class="dialog-card" id="taskForm">
+      <h2>New Task</h2>
+      <label>Task Title</label>
+      <input id="newTaskTitle" class="input" required placeholder="ชื่องาน" />
+      <label>Project</label>
+      <input id="newTaskProject" class="input" placeholder="เช่น Breakfast Card" />
+      <label>Department</label>
+      <input id="newTaskDept" class="input" placeholder="เช่น FO / FB / IT" />
+      <div class="grid two-col">
+        <div>
+          <label>Priority</label>
+          <select id="newTaskPriority" class="input select"><option>Critical</option><option>High</option><option selected>Medium</option><option>Low</option></select>
+        </div>
+        <div>
+          <label>Status</label>
+          <select id="newTaskStatus" class="input select"><option>New</option><option>In Progress</option><option>Waiting</option><option>Need Approval</option><option>Done</option></select>
+        </div>
+      </div>
+      <label>Note</label>
+      <textarea id="newTaskNote" class="input textarea small-area"></textarea>
+      <div class="button-row right">
+        <button class="btn ghost" value="cancel">Cancel</button>
+        <button class="btn primary" id="saveTaskBtn" value="default">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
